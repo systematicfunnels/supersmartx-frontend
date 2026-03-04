@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 15, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/ (unsupported edge import 'crypto')"],"sourcesContent":["__turbopack_context__.n(__import_unsupported(`crypto`));\n"],"names":[],"mappings":"AAAA,sBAAsB,CAAC,CAAC,qBAAqB,CAAC,MAAM,CAAC"}},
+    {"offset": {"line": 20, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/middleware.ts"],"sourcesContent":["import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';\n\n// Protected routes — require authentication\nconst isProtectedRoute = createRouteMatcher([\n  '/dashboard(.*)',\n  '/projects(.*)',\n]);\n\nexport default clerkMiddleware((auth, req) => {\n  if (isProtectedRoute(req)) auth().protect();\n});\n\nexport const config = {\n  matcher: [\n    // Skip Next.js internals and static files\n    '/((?!_next|[^?]*\\\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',\n    // Always run for API routes\n    '/(api|trpc)(.*)',\n  ],\n};\n"],"names":[],"mappings":";;;;;;AAAA;AAAA;;AAEA,4CAA4C;AAC5C,MAAM,mBAAmB,IAAA,wMAAkB,EAAC;IAC1C;IACA;CACD;uCAEc,IAAA,wMAAe,EAAC,CAAC,MAAM;IACpC,IAAI,iBAAiB,MAAM,OAAO,OAAO;AAC3C;AAEO,MAAM,SAAS;IACpB,SAAS;QACP,0CAA0C;QAC1C;QACA,4BAA4B;QAC5B;KACD;AACH"}}]
+}
